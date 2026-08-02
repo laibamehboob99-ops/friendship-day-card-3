@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Girlfriend Day</title>
+  <style>
+    body {
+      background: #4a1f3d;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+      font-family: sans-serif;
+      color: white;
+      text-align: center;
+      overflow-y: auto;
+    }
+
+    .envelope {
+      width: 320px;
+      height: 220px;
+      background: #c94277;
+      border-radius: 8px;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 160px solid transparent;
+      border-right: 160px solid transparent;
+      border-top: 110px solid #8f1f4f;
+    }
+
+    .gallery {
+      display: flex;
+      gap: 15px;
+      margin-top: 25px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 900px;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .gallery.show {
+      opacity: 1;
+    }
+
+    .photo {
+      width: 200px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      object-fit: cover;
+    }
+
+    .readBtn {
+      margin-top: 25px;
+      padding: 12px 24px;
+      border-radius: 20px;
+      border: none;
+      background: #c94277;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .letter {
+      max-width: 340px;
+      margin-top: 25px;
+      padding: 20px;
+      background: #fff0f5;
+      color: #3a2e2e;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .letter.show {
+      opacity: 1;
+      display: block;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      display: none;
+    }
+
+    .buttons.show {
+      opacity: 1;
+      display: block;
+    }
+
+    .yesBtn, .noBtn {
+      padding: 10px 25px;
+      margin: 0 8px;
+      border: none;
+      border-radius: 20px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .yesBtn {
+      background: #c94277;
+      color: white;
+    }
+
+    .noBtn {
+      background: #eee;
+      color: #333;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="envelope" onclick="openEnvelope()">
+  <div class="flap"></div>
+</div>
+
+<div class="gallery" id="gallery">
+  <!-- Paste your base64 images below inside the src quotes -->
+  <img src="us21.jpeg" class="photo" alt="Photo 21">
+  <img src="us22.jpeg" class="photo" alt="Photo 22">
+  <img src="us23.jpeg" class="photo" alt="Photo 23">
+  <img src="us24.jpeg" class="photo" alt="Photo 24">
+  <img src="us25.jpeg" class="photo" alt="Photo 25">
+  <img src="us26.jpeg" class="photo" alt="Photo 26">
+  <img src="us27.jpeg" class="photo" alt="Photo 27">
+  <img src="us28.jpeg" class="photo" alt="Photo 28">
+</div>
+
+<button class="readBtn" id="readBtn" onclick="showLetter()">read the letter →</button>
+
+<div class="letter" id="letter">
+  Hey love,<br><br>
+  Happy Girlfriend Day 💕<br><br>
+Sorry for the late wish baby. You officially owe me a hug... and maybe a kiss too. I don't make the rules! 😉.My day is automatically 100x better the second I get to talk to you<br><br>
+  <b>— Laiba</b>
+</div>
+
+<div class="buttons" id="buttons">
+  <button class="yesBtn" onclick="answer('yes')">Yes, always</button>
+  <button class="noBtn" onclick="answer('no')">No</button>
+</div>
+
+<div class="result" id="result"></div>
+
+<script>
+function openEnvelope(){
+  document.getElementById('gallery').classList.add('show');
+  document.getElementById('readBtn').style.display = 'inline-block';
+}
+
+function showLetter(){
+  document.getElementById('letter').classList.add('show');
+  document.getElementById('buttons').classList.add('show');
+  document.getElementById('readBtn').style.display = 'none';
+}
+
+function answer(choice){
+  if(choice === 'yes'){
+    document.getElementById('result').innerHTML = "best answer ever 🥹💗";
+  } else {
+    document.getElementById('result').innerHTML = "try again, I know you mean yes 😏";
+  }
+}
+</script>
+
+</body>
+</html>
