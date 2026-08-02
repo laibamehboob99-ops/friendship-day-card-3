@@ -1,190 +1,318 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Girlfriend Day</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Digital Scrapbook! 📸💛</title>
   <style>
+    :root {
+      --bg-color: #12131C;
+      --card-bg: #1e202e;
+      --paper-color: #fdfbf7;
+      --accent: #ff5277;
+      --subtext: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Courier New', Courier, monospace, sans-serif;
+    }
+
     body {
-      background: #4a1f3d;
+      background-color: var(--bg-color);
+      color: #fff;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-height: 100vh;
-      padding: 40px 20px;
-      font-family: sans-serif;
-      color: white;
-      text-align: center;
-      overflow-y: auto;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
     }
 
-    .envelope {
-      width: 320px;
-      height: 220px;
-      background: #c94277;
-      border-radius: 8px;
-      cursor: pointer;
+    /* STEP 1: SCRATCH-OFF CONTAINER */
+    #scratch-stage {
       position: relative;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      width: 320px;
+      height: 320px;
+      background: #1e202e;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 15px rgba(255, 82, 119, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      padding: 20px;
     }
 
-    .flap {
+    .reveal-message {
+      color: #fff;
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+
+    canvas {
       position: absolute;
       top: 0;
       left: 0;
-      width: 0;
-      height: 0;
-      border-left: 160px solid transparent;
-      border-right: 160px solid transparent;
-      border-top: 110px solid #8f1f4f;
+      width: 320px;
+      height: 320px;
+      border-radius: 20px;
+      cursor: pointer;
+      touch-action: none;
     }
 
-    .gallery {
+    /* STEP 2: PHOTO GALLERY */
+    #scrapbook-stage {
+      display: none;
+      width: 100%;
+      max-width: 800px;
+      text-align: center;
+      animation: fadeIn 1s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .gallery-title {
+      color: #fff;
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .gallery-subtitle {
+      color: var(--subtext);
+      font-size: 0.95rem;
+      margin-bottom: 30px;
+    }
+
+    .polaroid-grid {
       display: flex;
-      gap: 15px;
-      margin-top: 25px;
       flex-wrap: wrap;
       justify-content: center;
-      max-width: 900px;
-      opacity: 0;
-      transition: opacity 0.6s ease;
+      gap: 30px;
     }
 
-    .gallery.show {
-      opacity: 1;
+    .polaroid-card {
+      background: transparent;
+      width: 230px;
+      height: 290px;
+      perspective: 1000px;
+      cursor: pointer;
     }
 
-    .photo {
-      width: 200px;
-      border-radius: 12px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    .polaroid-card:nth-child(1) { transform: rotate(-4deg); }
+    .polaroid-card:nth-child(2) { transform: rotate(3deg); }
+    .polaroid-card:nth-child(3) { transform: rotate(-2deg); }
+
+    .polaroid-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      border-radius: 4px;
+    }
+
+    .polaroid-card.flipped .polaroid-inner {
+      transform: rotateY(180deg);
+    }
+
+    .polaroid-front, .polaroid-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      background: var(--paper-color);
+      padding: 15px 15px 40px 15px;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .polaroid-front::before {
+      content: '';
+      position: absolute;
+      top: -12px;
+      width: 70px;
+      height: 25px;
+      background: rgba(255, 82, 119, 0.2);
+      border: 1px dashed rgba(255, 82, 119, 0.4);
+      transform: rotate(-5deg);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .polaroid-front img {
+      width: 100%;
+      height: 180px;
       object-fit: cover;
+      border-radius: 2px;
+      background: #ccc;
     }
 
-    .readBtn {
-      margin-top: 25px;
-      padding: 12px 24px;
-      border-radius: 20px;
-      border: none;
-      background: #c94277;
-      color: white;
-      font-size: 15px;
-      cursor: pointer;
-      display: none;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    /* SPECIFIC PHOTO ALIGNMENTS */
+    .polaroid-card:nth-child(1) .polaroid-front img {
+      object-position: center top;
     }
 
-    .letter {
-      max-width: 340px;
-      margin-top: 25px;
-      padding: 20px;
-      background: #fff0f5;
-      color: #3a2e2e;
-      border-radius: 10px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
-      opacity: 0;
-      transition: opacity 0.6s ease;
-      line-height: 1.5;
-      display: none;
+    .polaroid-card:nth-child(2) .polaroid-front img {
+      object-position: center center;
     }
 
-    .letter.show {
-      opacity: 1;
-      display: block;
+    .polaroid-card:nth-child(3) .polaroid-front img {
+      object-position: center 85%; /* Focuses on her face near bottom */
     }
 
-    .buttons {
-      margin-top: 20px;
-      opacity: 0;
-      transition: opacity 0.6s ease;
-      display: none;
-    }
-
-    .buttons.show {
-      opacity: 1;
-      display: block;
-    }
-
-    .yesBtn, .noBtn {
-      padding: 10px 25px;
-      margin: 0 8px;
-      border: none;
-      border-radius: 20px;
-      font-size: 15px;
-      cursor: pointer;
-    }
-
-    .yesBtn {
-      background: #c94277;
-      color: white;
-    }
-
-    .noBtn {
-      background: #eee;
-      color: #333;
-    }
-
-    .result {
-      margin-top: 15px;
-      font-size: 16px;
+    .polaroid-front span {
       font-weight: bold;
+      color: #444;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .polaroid-back {
+      transform: rotateY(180deg);
+      justify-content: center;
+      text-align: center;
+      padding: 25px;
+      background: #fffef0;
+      color: #2c3e50;
+      line-height: 1.5;
+      font-size: 0.9rem;
+      border: 1px solid #eee;
     }
   </style>
 </head>
 <body>
 
-<div class="envelope" onclick="openEnvelope()">
-  <div class="flap"></div>
-</div>
+  <!-- STEP 1: SCRATCH OFF STAGE -->
+  <div id="scratch-stage">
+    <div class="reveal-message">
+      <h2>🎉 UNLOCKED!</h2>
+      <p style="margin-top:10px; font-size:0.9rem; color:#cbd5e1;">Scroll down to see our memories!</p>
+    </div>
+    <canvas id="scratchCanvas"></canvas>
+  </div>
 
-<div class="gallery" id="gallery">
-  <!-- Paste your base64 images below inside the src quotes -->
-  <img src="us21.jpeg" class="photo" alt="Photo 21">
-  <img src="us22.jpeg" class="photo" alt="Photo 22">
-  <img src="us23.jpeg" class="photo" alt="Photo 23">
-  <img src="us24.jpeg" class="photo" alt="Photo 24">
-  <img src="us25.jpeg" class="photo" alt="Photo 25">
-  <img src="us26.jpeg" class="photo" alt="Photo 26">
-  <img src="us27.jpeg" class="photo" alt="Photo 27">
-  <img src="us28.jpeg" class="photo" alt="Photo 28">
-</div>
+  <!-- STEP 2: PHOTO POLAROID GALLERY -->
+  <div id="scrapbook-stage">
+    <h1 class="gallery-title">Best Friends Forever 📸💛</h1>
+    <p class="gallery-subtitle">A digital scrapbook of my favorite moments with you. Tap a photo to flip it!</p>
 
-<button class="readBtn" id="readBtn" onclick="showLetter()">read the letter →</button>
+    <div class="polaroid-grid">
+      
+      <!-- PHOTO 1 -->
+      <div class="polaroid-card" onclick="flipCard(this)">
+        <div class="polaroid-inner">
+          <div class="polaroid-front">
+            <img src="photo22.jpeg" alt="Us at college farewell">
+            <span>Us & College</span>
+          </div>
+          <div class="polaroid-back">
+            <p>Remember where we took a lot of pics on farewell and enjoyed a lot.</p>
+          </div>
+        </div>
+      </div>
 
-<div class="letter" id="letter">
-  Hey love,<br><br>
-  Happy Girlfriend Day 💕<br><br>
-Sorry for the late wish baby. You officially owe me a hug... and maybe a kiss too. I don't make the rules! 😉.My day is automatically 100x better the second I get to talk to you<br><br>
-  <b>— Laiba</b>
-</div>
+      <!-- PHOTO 2 -->
+      <div class="polaroid-card" onclick="flipCard(this)">
+        <div class="polaroid-inner">
+          <div class="polaroid-front">
+            <img src="photo23.jpeg" alt="Our romantic pic">
+            <span>Big Smile Day! 😄</span>
+          </div>
+          <div class="polaroid-back">
+            <p>Thanks you guys for always making me laugh and helping me. Love u.</p>
+          </div>
+        </div>
+      </div>
 
-<div class="buttons" id="buttons">
-  <button class="yesBtn" onclick="answer('yes')">Yes, always</button>
-  <button class="noBtn" onclick="answer('no')">No</button>
-</div>
+      <!-- PHOTO 3 -->
+      <div class="polaroid-card" onclick="flipCard(this)">
+        <div class="polaroid-inner">
+          <div class="polaroid-front">
+            <img src="photo24.jpeg" alt="Best pic">
+            <span>My kuchu puchu✨</span>
+          </div>
+          <div class="polaroid-back">
+            <p>You are looking so pretty.</p>
+          </div>
+        </div>
+      </div>
 
-<div class="result" id="result"></div>
+    </div>
+  </div>
 
-<script>
-function openEnvelope(){
-  document.getElementById('gallery').classList.add('show');
-  document.getElementById('readBtn').style.display = 'inline-block';
-}
+  <script>
+    const canvas = document.getElementById('scratchCanvas');
+    const ctx = canvas.getContext('2d');
+    let isDrawing = false;
 
-function showLetter(){
-  document.getElementById('letter').classList.add('show');
-  document.getElementById('buttons').classList.add('show');
-  document.getElementById('readBtn').style.display = 'none';
-}
+    function initCanvas() {
+      canvas.width = 320;
+      canvas.height = 320;
+      ctx.fillStyle = '#b91c1c';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#fef08a';
+      ctx.font = 'bold 18px Courier New';
+      ctx.textAlign = 'center';
+      ctx.fillText('🔒 MEMORY LOCKED', 160, 150);
+      ctx.font = '12px Courier New';
+      ctx.fillText('Rub the seal to open!', 160, 180);
+    }
 
-function answer(choice){
-  if(choice === 'yes'){
-    document.getElementById('result').innerHTML = "best answer ever 🥹💗";
-  } else {
-    document.getElementById('result').innerHTML = "try again, I know you mean yes 😏";
-  }
-}
-</script>
+    function scratch(e) {
+      if (!isDrawing) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.clientX || (e.touches && e.touches[0].clientX)) - rect.left;
+      const y = (e.clientY || (e.touches && e.touches[0].clientY)) - rect.top;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 25, 0, Math.PI * 2);
+      ctx.fill();
+      checkProgress();
+    }
 
+    function checkProgress() {
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      let clearPixels = 0;
+      for (let i = 3; i < imgData.data.length; i += 16) {
+        if (imgData.data[i] === 0) clearPixels++;
+      }
+      if (clearPixels > (imgData.data.length / 16) * 0.4) {
+        canvas.style.transition = 'opacity 0.8s ease';
+        canvas.style.opacity = '0';
+        setTimeout(() => {
+          canvas.style.display = 'none';
+          document.getElementById('scrapbook-stage').style.display = 'block';
+        }, 800);
+      }
+    }
+
+    canvas.addEventListener('mousedown', () => isDrawing = true);
+    canvas.addEventListener('mouseup', () => isDrawing = false);
+    canvas.addEventListener('mousemove', scratch);
+    canvas.addEventListener('touchstart', () => isDrawing = true);
+    canvas.addEventListener('touchend', () => isDrawing = false);
+    canvas.addEventListener('touchmove', scratch);
+
+    function flipCard(card) {
+      card.classList.toggle('flipped');
+    }
+
+    initCanvas();
+  </script>
 </body>
 </html>
